@@ -1,0 +1,40 @@
+{
+  "$schema": "https://v2-9-6.turborepo.dev/schema.json",
+  "globalEnv": [
+    "NODE_ENV",
+    "JIRA_BASE_URL",
+    "JIRA_API_TOKEN",
+    "SLACK_BOT_TOKEN",
+    "ANTHROPIC_API_KEY",
+    "REDIS_URL",
+    "KAFKA_BROKERS",
+    "DATABASE_URL"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["src/**/*.ts", "tsconfig.json", "package.json"],
+      "outputs": ["dist/**"]
+    },
+    "dev": {
+      "dependsOn": ["^build"],
+      "persistent": true,
+      "cache": false
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "inputs": ["src/**/*.ts", "test/**/*.ts", "vitest.config.ts"],
+      "outputs": ["coverage/**"]
+    },
+    "lint": {
+      "inputs": ["src/**/*.ts", ".eslintrc.js"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"],
+      "inputs": ["src/**/*.ts", "tsconfig.json"]
+    },
+    "clean": {
+      "cache": false
+    }
+  }
+}

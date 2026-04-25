@@ -1,0 +1,35 @@
+{
+  "name": "@platform/queue",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Type-safe Kafka producer/consumer wrapper",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@platform/config": "workspace:*",
+    "@platform/types": "workspace:*",
+    "kafkajs": "^2.2.4",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "@types/uuid": "^9.0.7",
+    "typescript": "*",
+    "vitest": "*"
+  }
+}

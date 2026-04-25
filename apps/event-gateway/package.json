@@ -1,0 +1,30 @@
+{
+  "name": "event-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Slack event ingestion — receives Slack events and publishes to Kafka",
+  "main": "./dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch --env-file=../../.env src/index.ts",
+    "start": "node --env-file=../../.env dist/index.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@platform/config": "workspace:*",
+    "@platform/queue": "workspace:*",
+    "@platform/slack-client": "workspace:*",
+    "@platform/types": "workspace:*",
+    "@slack/bolt": "^3.19.0",
+    "fastify": "^4.26.2"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "tsx": "^4.7.1",
+    "typescript": "*",
+    "vitest": "*"
+  }
+}

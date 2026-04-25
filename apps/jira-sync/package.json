@@ -1,0 +1,29 @@
+{
+  "name": "jira-sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Jira webhook receiver + smart Slack notification consumer",
+  "main": "./dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@platform/config": "workspace:*",
+    "@platform/jira-client": "workspace:*",
+    "@platform/queue": "workspace:*",
+    "@platform/slack-client": "workspace:*",
+    "@platform/types": "workspace:*",
+    "fastify": "^4.26.2",
+    "ioredis": "^5.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "tsx": "^4.7.1",
+    "typescript": "*"
+  }
+}

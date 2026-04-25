@@ -1,0 +1,35 @@
+{
+  "name": "@platform/slack-client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Slack SDK wrapper with Block Kit builders and rate limiting",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@platform/config": "workspace:*",
+    "@platform/types": "workspace:*",
+    "@slack/types": "^2.14.0",
+    "@slack/web-api": "^7.0.2",
+    "p-throttle": "^6.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "typescript": "*",
+    "vitest": "*"
+  }
+}
